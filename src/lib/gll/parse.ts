@@ -455,7 +455,7 @@ function parseBalloon(r: BinReader, max: number): {
   const expected =
     pars + Math.max(0, mers - 1) * (pars - (frontHalf ? 1 : 2));
   if (responseCount !== expected || responseCount <= 0 || responseCount > 200_000) {
-    throw new Error(`Balloon point count ${responseCount} does not match ${mers}\u00d7${pars}`);
+    throw new Error(`Balloon point count ${responseCount} does not match ${mers}×${pars}`);
   }
   const reduced: number[][] = Array.from({ length: responseCount }, () => [0, 0, 0, 0]);
   for (let i = 0; i < responseCount; i++) {
@@ -763,8 +763,8 @@ export function validateMeasured(model: Pick<
       label: "Complete front and rear radiation",
       pass: rear,
       detail: rear
-        ? "Both planes have a measured sample at 0\u00b0 and at 180\u00b0."
-        : "Rear hemisphere was missing (front-half balloon) or 180\u00b0 is not a real sample.",
+        ? "Both planes have a measured sample at 0° and at 180°."
+        : "Rear hemisphere was missing (front-half balloon) or 180° is not a real sample.",
     },
     {
       id: "hv-polars",
@@ -772,9 +772,9 @@ export function validateMeasured(model: Pick<
       pass: hv,
       detail: hv
         ? axial
-          ? "Both planes were extracted over 360\u00b0. They match, so the balloon is axially symmetric."
-          : "Both planes were extracted over 360\u00b0 and they differ, as a non-axial balloon should."
-        : "Could not build both 360\u00b0 planes from the balloon.",
+          ? "Both planes were extracted over 360°. They match, so the balloon is axially symmetric."
+          : "Both planes were extracted over 360° and they differ, as a non-axial balloon should."
+        : "Could not build both 360° planes from the balloon.",
     },
     {
       id: "bands",
@@ -782,17 +782,17 @@ export function validateMeasured(model: Pick<
       pass: bandsOk,
       detail: bandsOk
         ? `On-axis levels ${model.sensitivity.map((v) => v.toFixed(1)).join(" / ")} dB at 1 W / 1 m.`
-        : "One of the four bands is missing or outside 40\u2013140 dB.",
+        : "One of the four bands is missing or outside 40–140 dB.",
     },
     {
       id: "reference",
       label: "Sensitivity and reference conditions",
       pass: explicit || sensOk,
       detail: explicit
-        ? `${model.reference.voltage.toFixed(3)} V at ${model.reference.distanceM.toFixed(2)} m, ${model.reference.impedance.toFixed(2)} \u03a9, gain ${model.reference.gainDb.toFixed(2)} dB. Normalized to 1 W / 1 m.`
+        ? `${model.reference.voltage.toFixed(3)} V at ${model.reference.distanceM.toFixed(2)} m, ${model.reference.impedance.toFixed(2)} Ω, gain ${model.reference.gainDb.toFixed(2)} dB. Normalized to 1 W / 1 m.`
         : sensOk
-          ? `GLL does not store sensitivity, voltage or impedance as separate fields. The calibrated 0\u00b0 magnitude is the sensitivity: ${model.sensitivity.map((v) => v.toFixed(1)).join(" / ")} dB at 1, 2, 4 and 8 kHz, used as 1 W / 1 m.`
-          : "On-axis magnitude was missing or outside 40\u2013140 dB, so sensitivity could not be taken from the balloon.",
+          ? `GLL does not store sensitivity, voltage or impedance as separate fields. The calibrated 0° magnitude is the sensitivity: ${model.sensitivity.map((v) => v.toFixed(1)).join(" / ")} dB at 1, 2, 4 and 8 kHz, used as 1 W / 1 m.`
+          : "On-axis magnitude was missing or outside 40–140 dB, so sensitivity could not be taken from the balloon.",
     },
     {
       id: "taps",
@@ -846,7 +846,7 @@ function toModel(
       onAxisDb: absolute.map((v) => (Number.isFinite(v) ? v : 0)) as [number, number, number, number],
     };
   } else {
-    // A GLL balloon is calibrated. 0\u00b0 magnitude is the sensitivity rating.
+    // A GLL balloon is calibrated. 0° magnitude is the sensitivity rating.
     // Do not invent a drive voltage or apply a guessed impedance correction.
     sensitivity = absolute;
     reference = {
@@ -865,7 +865,7 @@ function toModel(
   const draft: SpeakerModel = {
     id: `gll:${fileLabel}:${source.key || index}:${Math.random().toString(36).slice(2, 8)}`,
     manufacturer: source.company || manufacturer || "Unknown",
-    name: source.label && source.label !== fileLabel ? `${fileLabel} \u2014 ${source.label}` : fileLabel || source.label || "GLL source",
+    name: source.label && source.label !== fileLabel ? `${fileLabel} — ${source.label}` : fileLabel || source.label || "GLL source",
     kind: "other",
     origin: "gll",
     notes: source.description || "Imported from a GLL file. Only 1, 2, 4 and 8 kHz were kept. Sensitivity is the calibrated on-axis magnitude when the file has no separate voltage block.",
@@ -916,7 +916,7 @@ export function parseGll(buffer: ArrayBuffer): GllImport {
   if (formatVersion < 3 || formatVersion > 6) {
     return {
       ok: false,
-      error: `Unsupported GLL version ${formatVersion}. This reader accepts versions 3\u20136.`,
+      error: `Unsupported GLL version ${formatVersion}. This reader accepts versions 3–6.`,
       warnings,
       manufacturer: "",
       label: "",
