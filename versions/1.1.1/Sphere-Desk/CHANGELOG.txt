@@ -1,0 +1,17 @@
+Sphere Desk 1.1.1
+=================
+
+This folder sits next to 1.1.0. It is the same program with the corrections made after 1.1.0.
+
+Open index.html in Chrome or Edge. That file is the whole program. The src and standalone folders are the source it was built from.
+
+What changed from 1.1.0
+- A background plan stays inside the plan window. A tall drawing is fitted to the room instead of spilling out over the page.
+- After you zoom in, drag empty space to slide the map. At the normal fit, dragging a loudspeaker does not move the map.
+- Room size and the other number fields can be typed, and they still have spinner arrows.
+- Save writes the project file. In a normal browser window you can choose the folder. Inside an embedded preview the browser blocks that window, so the file goes to Downloads. Right-click Save and choose "Save link as" if you want to pick the folder there.
+- New loudspeakers, and the sample hall, start at 2.5 m high.
+
+index.html
+- Single file. No install and no network.
+- If the browser shows "Sphere Desk did not start", unblock the file in Properties, then open it in Chrome or Edge.
