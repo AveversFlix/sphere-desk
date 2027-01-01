@@ -1,0 +1,18 @@
+Sphere Desk 1.1.2
+=================
+
+This folder sits next to 1.1.1. It is the same program with the corrections made after 1.1.1.
+
+Open index.html in Chrome or Edge. That file is the whole program. The src and standalone folders are the source it was built from.
+
+What changed from 1.1.1
+- A background plan no longer washes out the coverage colours. The heatmap stays strong over the drawing.
+- Import places the drawing on the lower-left corner of the sample plan. Fit does the same, and it sizes the listening plane to the scaled picture.
+- Target SPL starts at 85. Listener height starts at 1.5 m.
+- Status messages such as "Sample hall restored." no longer appear in a bar across the top.
+- On a large room, High Grid stays finer than Medium Grid, and Medium stays finer than Fast.
+- The Scale tool toggles off. The two scale points only show and accept clicks while Scale is on.
+
+index.html
+- Single file. No install and no network.
+- If the browser shows "Sphere Desk did not start", unblock the file in Properties, then open it in Chrome or Edge.
