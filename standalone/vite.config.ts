@@ -21,7 +21,7 @@ function singleHtml(): Plugin {
       if (!jsName || !cssName) throw new Error(`Missing bundle assets: ${assets.join(", ")}`);
       let css = readFileSync(join(outDir, "assets", cssName), "utf8");
       css = css.replace(/url\(([^)]+)\)/g, (full, raw: string) => {
-        const url = raw.trim().replace(/^[ '"]|['"]$/g, "");
+        const url = raw.trim().replace(/^['"]|['"]$/g, "");
         if (url.startsWith("data:") || url.startsWith("http")) return full;
         const file = url.startsWith("/fonts/")
           ? join(here, "../public", url)
