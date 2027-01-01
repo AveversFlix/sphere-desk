@@ -1,0 +1,17 @@
+# Files Git should not remember.
+# Dependencies are reinstalled; logs, screenshots, and ZIPs are regenerated.
+
+node_modules/
+dist/
+.output/
+.nitro/
+.vercel/
+.tanstack/
+*.log
+screenshots/
+artifacts/sphere-desk-build/
+versions/*.zip
+.DS_Store
+.env
+.env.*
+!.env.example
