@@ -1,0 +1,53 @@
+Sphere Desk 1.1.0 — audit changelog
+====================================
+
+HTML shell
+- CSP example comment is inside <head>, after the doctype, so uncommenting it cannot force Quirks Mode.
+- The comment states that script-src 'self' and style-src 'self' block both inline style and both inline scripts, including the boot listener. Hashes would be required; nonces do not apply to file://.
+- The example policy includes img-src 'self' data: blob:.
+- The comment states that frame-ancestors and report-to work only as HTTP headers, not in <meta>.
+
+Boot script (separate ES5 file, before the planner bundle)
+- Security classification no longer treats ordinary fetch/Blob/download TypeErrors, or every NotAllowedError, as an IT block. SecurityError, CSP text, storage access errors, and clipboard denials are separate.
+- QuotaExceededError is reported as a full disk, not a storage policy.
+- Clipboard probe checks isSecureContext and does not call a missing Clipboard API "blocked" on plain HTTP.
+- Probes Blob size, URL.createObjectURL, URL.revokeObjectURL, a[download], and FileReader. None of them start a download.
+- ES2015 feature test rewrites the startup notice when the browser is too old, so that notice is not left blaming a security policy.
+- Diagnostics refresh while the panel is open. Copy shows "Copied", then execCommand("copy"), then the textarea. A failed copy does not create a security event.
+- An empty report is console.info. CSP details include effectiveDirective, disposition, and originalPolicy. eval is matched on word boundaries. worker-src, object-src, media-src, base-uri, and form-action have their own sentences.
+- window error listener uses capture. Events are deduped and capped at 40. The report includes version, protocol, secure context, user agent, and viewport.
+- window.__sphereSecurity is frozen and defined non-writable.
+
+CSS, layout, print, accessibility
+- Band 1 / swatch 1 are #1a2b4a. Warning chips use --color-warn (#8a4b12), not the royal-blue button colour. --color-amber stays the royal blue from the palette.
+- Barrier strokes are dark, with a halo, for all seven materials.
+- Report and print colours are blue/slate, not the old olive/cream set.
+- .chip.ok border is #1a5c70.
+- Diagnostics controls have their own button, focus, and textarea styles after the app CSS, so Tailwind preflight cannot strip them.
+- The Diagnostics button is not position:fixed. After the planner starts it moves into the top bar.
+- Print hides the notice, banner, and diagnostics.
+- aria-expanded, aria-controls, a Close button, Escape-to-close with focus return, role=alert, and a labelled report textarea.
+- Small type is at least 11px. The colour-stop row wraps under 420px.
+- Hover styles are under @media (hover: hover). Flex values are three-part. .spacer replaced .grow.
+- Unused Tailwind utilities (including zinc-950 and size-10) are not scanned into this file.
+- Default Glacier ramp is a blue sequence with visible steps (colour-blind safer than the red/green schemes). Ember, Thermal, Signal, and Dusk still use hue and are not the default.
+
+Application fixes found while reading the full source
+- Diffraction spreading uses the long path (source to edge to listener), not the straight line. Maekawa still uses the path difference.
+- GLL phase arrays are read and discarded. Coverage is an incoherent power sum.
+- Project open drops broken speakers, barriers, pins, and library rows instead of crashing. Noise, grid, listener height, targets, and map/frequency mode are checked. A corrupt JSON value is not reported as a security block.
+- Storage full and storage blocked show different messages, and a later successful save clears the note.
+- Fit room follows the drawing up to 300 m, not 80 m. Two-point scale multiplies width and height by the same factor.
+- A React error boundary and a mount try/catch say "application error, not a security policy" instead of leaving the security notice up.
+- Saved report HTML uses the blue palette. Live maps are canvas, not data-URL images.
+
+What this file still cannot do under a strict corporate policy
+- A policy of script-src 'self'; style-src 'self' will not run this page. The visible notice is the only signal, because the boot script is also inline.
+- file:// is not a secure context in every browser. Clipboard write and some storage then need the on-screen report text.
+- Downloads can be swallowed by the browser. Save and Download HTML then show the file text to copy by hand.
+- No network, no CDN, no service worker, no IndexedDB.
+
+Needs a real PC to confirm
+- HTTP-header CSP (frame-ancestors, report-to) cannot be simulated by the commented <meta>.
+- Older WebViews that fail ES2015.
+- DLP tools that block Blob or the download attribute without throwing.
