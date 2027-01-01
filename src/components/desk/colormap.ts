@@ -204,10 +204,10 @@ export function legendGradient(mode: MapMode, scale: ColorScale): string {
 export function legendCaption(mode: MapMode, scale: ColorScale): { lo: string; hi: string } {
   if (mode === "pass") return { lo: "Fail", hi: "Pass" };
   const stops = activeStops(mode, scale);
-  if (!stops.length) return { lo: "\u2014", hi: "\u2014" };
+  if (!stops.length) return { lo: "—", hi: "—" };
   const unit = mode === "snr" ? "dB SNR" : "dB";
   return {
-    lo: `\u2264 ${stops[0].value} ${unit}`,
+    lo: `≤ ${stops[0].value} ${unit}`,
     hi: stops.length > 1 ? `> ${stops[stops.length - 2].value} ${unit}` : `${stops[0].value} ${unit}`,
   };
 }
